@@ -3,6 +3,7 @@
 """
 3. Hacer una petición GET a https://httpbin.org/get y mostrar: IP, headers y args
 """
+print("================================ EJERCICIO 1 (3.) ================================")
 # pip3 install requests
 import requests
 print(requests.__version__)
@@ -13,3 +14,5 @@ data = r.json()
 print("IP:", data["origin"])
 print("Headers:", data["headers"])
 print("Args:", data["args"])
+
+print("==================================================================================")
