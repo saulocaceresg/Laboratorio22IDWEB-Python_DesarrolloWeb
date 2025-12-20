@@ -11,8 +11,15 @@ import json
 print("================================ EJERCICIO 2 (4.) ================================")
 
 class MiHandler(SimpleHTTPRequestHandler):
+    """
+    Handler para ejecutar servidor
+    """
     def do_GET(self):
-        if self.path == "./saludo":
+        if self.path == "/":
+            self.path = "/public-html/index.html"
+            return super().do_GET()
+        
+        elif self.path == "/saludo":
             self.send_response(200)
             self.send_header("Content-type", "application/json")
             self.end_headers()
